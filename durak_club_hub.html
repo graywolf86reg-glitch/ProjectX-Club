@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ProjectX Club — Личный кабинет</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-obsidian: #050506;
+      --bg-leather: #0b0b0d;
+      --surface-card: #121215;
+      --surface-elevated: #1a191d;
+      --gold-main: #d4af37;
+      --gold-light: #f6e29c;
+      --gold-dark: #8c6a1f;
+      --ivory: #fbf7ee;
+      --muted: #9e9788;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #040405;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 35%),
+        radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
+        linear-gradient(160deg, #0a0a0c 0%, #030304 55%, #090807 100%);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .patent-leather-bg {
+      background-color: #09090b;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 22%, transparent 40%, rgba(255, 255, 255, 0.03) 62%, transparent 78%),
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.13) 0%, transparent 50%),
+        repeating-radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.012) 0, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 6px),
+        linear-gradient(180deg, #0e0e11 0%, #060607 100%);
+    }
+
+    .club-card {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 28%, transparent 55%),
+        linear-gradient(180deg, rgba(22, 21, 24, 0.96) 0%, rgba(10, 10, 12, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow:
+        inset 0 1px 0 rgba(246, 226, 156, 0.22),
+        inset 0 -1px 0 rgba(212, 175, 55, 0.12),
+        0 14px 36px rgba(0, 0, 0, 0.72);
+      position: relative;
+    }
+
+    .club-card-gold {
+      background:
+        linear-gradient(128deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 24%, transparent 45%),
+        radial-gradient(circle at 92% 8%, rgba(212, 175, 55, 0.24) 0%, transparent 52%),
+        linear-gradient(180deg, #1a1815 0%, #0b0a0a 100%);
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(246, 226, 156, 0.45),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.16),
+        0 18px 42px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(212, 175, 55, 0.08);
+      position: relative;
+    }
+
+    .gold-corners::before,
+    .gold-corners::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #f0d68a;
+      pointer-events: none;
+    }
+    .gold-corners::before {
+      top: 6px;
+      left: 6px;
+      border-top: 2px solid #f0d68a;
+      border-left: 2px solid #f0d68a;
+      border-top-left-radius: 6px;
+    }
+    .gold-corners::after {
+      bottom: 6px;
+      right: 6px;
+      border-bottom: 2px solid #d4af37;
+      border-right: 2px solid #d4af37;
+      border-bottom-right-radius: 6px;
+    }
+
+    .club-card-bronze {
+      background:
+        linear-gradient(128deg, rgba(255, 224, 196, 0.14) 0%, rgba(205, 127, 50, 0.04) 26%, transparent 48%),
+        radial-gradient(circle at 92% 8%, rgba(205, 127, 50, 0.32) 0%, transparent 54%),
+        linear-gradient(160deg, #2a180d 0%, #160c07 52%, #0c0705 100%);
+      border: 1px solid rgba(205, 127, 50, 0.8);
+      box-shadow:
+        inset 0 1px 0 rgba(244, 196, 152, 0.42),
+        inset 0 0 0 1px rgba(205, 127, 50, 0.18),
+        0 18px 42px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(205, 127, 50, 0.14);
+      position: relative;
+    }
+    .bronze-corners::before,
+    .bronze-corners::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+    .bronze-corners::before {
+      top: 6px;
+      left: 6px;
+      border-top: 2px solid #e6b07e;
+      border-left: 2px solid #e6b07e;
+      border-top-left-radius: 6px;
+    }
+    .bronze-corners::after {
+      bottom: 6px;
+      right: 6px;
+      border-bottom: 2px solid #cd7f32;
+      border-right: 2px solid #cd7f32;
+      border-bottom-right-radius: 6px;
+    }
+    .bronze-text-metal {
+      background: linear-gradient(180deg, #f8d8bc 0%, #d89b60 48%, #8c4f1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .silver-text-metal {
+      background: linear-gradient(180deg, #ffffff 0%, #d4d8e0 48%, #7f8794 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hairline-bronze {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(230, 176, 126, 0.75) 50%, transparent 100%);
+    }
+
+    .gold-text-metal {
+      background: linear-gradient(180deg, #fff3c4 0%, #e5c465 48%, #b38728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes projectxShimmer {
+      0% { background-position: -220% 0; }
+      100% { background-position: 220% 0; }
+    }
+    .gold-text-shimmer {
+      background: linear-gradient(
+        110deg,
+        #b38728 0%,
+        #e5c465 30%,
+        #fff9dc 48%,
+        #ffffff 50%,
+        #fff9dc 52%,
+        #e5c465 70%,
+        #b38728 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: projectxShimmer 3.2s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(246, 226, 156, 0.28));
+    }
+
+    .gold-btn {
+      background: linear-gradient(180deg, #f5e09b 0%, #d4af37 48%, #9b7620 100%);
+      color: #090807;
+      border: 1px solid rgba(255, 245, 205, 0.75);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 6px 20px rgba(212, 175, 55, 0.28);
+    }
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .gold-btn:disabled {
+      background: #1a191c;
+      color: #706b62;
+      border-color: rgba(212, 175, 55, 0.2);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .hairline-gold {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 226, 156, 0.75) 50%, transparent 100%);
+    }
+
+    .neon-upgrade-text {
+      background: linear-gradient(90deg, #00f5d4 0%, #38bdf8 48%, #ff2e93 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 6px rgba(0, 245, 212, 0.55)) drop-shadow(0 0 12px rgba(255, 46, 147, 0.4));
+    }
+
+    .game-bg-upgrade {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(0, 245, 212, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 92% 85%, rgba(255, 46, 147, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #0a1224 0%, #161030 55%, #090714 100%) !important;
+      border-color: rgba(56, 189, 248, 0.48) !important;
+    }
+
+    .game-bg-cups {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 88% 90%, rgba(212, 175, 55, 0.16) 0%, transparent 48%),
+        linear-gradient(150deg, #08291f 0%, #051611 58%, #040c0a 100%) !important;
+      border-color: rgba(16, 185, 129, 0.5) !important;
+    }
+
+    .game-bg-wheel {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(245, 158, 11, 0.26) 0%, transparent 50%),
+        radial-gradient(circle at 15% 88%, rgba(225, 29, 72, 0.28) 0%, transparent 52%),
+        linear-gradient(150deg, #2b0b18 0%, #170612 58%, #0a040a 100%) !important;
+      border-color: rgba(244, 63, 94, 0.5) !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel {
+      animation: tabFadeIn 0.28s ease-out;
+    }
+
+    @keyframes xmasBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1.18);
+        filter: brightness(1.35);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.85);
+        filter: brightness(0.75);
+      }
+    }
+    .xmas-bulb {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 10;
+      animation: xmasBlink 1.3s ease-in-out infinite;
+    }
+    .xmas-r { background: #ff3b5c; box-shadow: 0 0 8px #ff3b5c, 0 0 14px #ff3b5c; }
+    .xmas-g { background: #22c55e; box-shadow: 0 0 8px #22c55e, 0 0 14px #22c55e; }
+    .xmas-y { background: #fde047; box-shadow: 0 0 8px #fde047, 0 0 14px #fde047; }
+    .xmas-b { background: #38bdf8; box-shadow: 0 0 8px #38bdf8, 0 0 14px #38bdf8; }
+    .xmas-p { background: #e879f9; box-shadow: 0 0 8px #e879f9, 0 0 14px #e879f9; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:items-center sm:py-6">
+
+  <div class="w-full max-w-[440px] min-h-screen sm:min-h-0 flex flex-col patent-leather-bg sm:rounded-3xl sm:border sm:border-[#d4af37]/30 sm:shadow-[0_24px_60px_rgba(0,0,0,0.9)] overflow-hidden relative">
+
+    <!-- ШАПКА -->
+    <header class="px-4 pt-4 pb-3 bg-[#09090b]/95 backdrop-blur-md border-b border-[#d4af37]/35 flex items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-full border border-[#d4af37]/70 bg-gradient-to-b from-[#231f18] to-[#0a0908] flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(212,175,55,0.22)]">
+          <span class="font-serif-luxury text-lg font-bold gold-text-metal select-none">X</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif-luxury text-[16px] font-semibold tracking-wide gold-text-metal whitespace-nowrap">ProjectX Club</div>
+          <div id="headerTierLabel" class="text-[9.5px] uppercase tracking-[0.18em] font-semibold bronze-text-metal whitespace-nowrap">Bronze Member</div>
+        </div>
+      </div>
+
+      <div class="pointer-events-none flex items-center justify-center shrink-0" title="ProjectX Laurel Crest">
+        <svg viewBox="0 0 88 54" class="w-16 h-10 drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="wreathGoldBright" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff8d6" />
+              <stop offset="40%" stop-color="#e5c465" />
+              <stop offset="78%" stop-color="#b58625" />
+              <stop offset="100%" stop-color="#6b4d12" />
+            </linearGradient>
+            <linearGradient id="wreathGoldDeep" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7a5614" />
+              <stop offset="45%" stop-color="#c99b35" />
+              <stop offset="85%" stop-color="#f6e29c" />
+              <stop offset="100%" stop-color="#fff6cf" />
+            </linearGradient>
+            <linearGradient id="wreathStemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#8c6a1f" />
+              <stop offset="50%" stop-color="#f6e29c" />
+              <stop offset="100%" stop-color="#d4af37" />
+            </linearGradient>
+            <filter id="wreathRelief" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#000000" flood-opacity="0.7" />
+            </filter>
+          </defs>
+
+          <g filter="url(#wreathRelief)">
+            <path d="M44 43 L34 51 L38 52 L44 46.5 L50 52 L54 51 Z" fill="url(#wreathGoldBright)" stroke="#5c400d" stroke-width="0.6" />
+            <path d="M41 43 C23 41, 12 27, 17 12 C19.5 6.5, 25 4, 29 3" stroke="url(#wreathStemGrad)" stroke-width="2" stroke-linecap="round" />
+            <g stroke="#5c400d" stroke-width="0.55" stroke-linejoin="round">
+              <path d="M35 42 C29 45, 23 44, 22 41 C26 39, 31 39.5, 35 42 Z" fill="url(#wreathGoldBright)" />
+              <path d="M26 38 C19 40, 14 37, 14 33.5 C19 32.5, 23.5 34.5, 26 38 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M19 31 C11.5 31.5, 8 27, 9.5 23.5 C14.5 23.5, 18 26.5, 19 31 Z" fill="url(#wreathGoldBright)" />
+              <path d="M15.5 22 C8.5 21, 7 15.5, 10 12.5 C14 14, 16 17.5, 15.5 22 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M17.5 13 C12 9.5, 13.5 4.5, 18 3.5 C20 6.5, 19.5 10, 17.5 13 Z" fill="url(#wreathGoldBright)" />
+            </g>
+            <g stroke="#5c400d" stroke-width="0.5" stroke-linejoin="round">
+              <path d="M35 41 C31 36, 29 31, 31 28 C34 31.5, 35.5 36.5, 35 41 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M27 36 C23 31, 22 25.5, 25 23 C28 26.5, 28.5 32, 27 36 Z" fill="url(#wreathGoldBright)" />
+              <path d="M20.5 29 C18 23.5, 19 18, 22.5 16.5 C24.5 20.5, 23.5 25.5, 20.5 29 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M18 19.5 C18 14, 21 9.5, 24.5 9.5 C25 13.5, 22 17, 18 19.5 Z" fill="url(#wreathGoldBright)" />
+              <path d="M22.5 9.5 C24.5 4.5, 29.5 2.5, 32 4.5 C29.5 7.5, 26 9.5, 22.5 9.5 Z" fill="url(#wreathGoldDeep)" />
+            </g>
+            <path d="M47 43 C65 41, 76 27, 71 12 C68.5 6.5, 63 4, 59 3" stroke="url(#wreathStemGrad)" stroke-width="2" stroke-linecap="round" />
+            <g stroke="#5c400d" stroke-width="0.55" stroke-linejoin="round">
+              <path d="M53 42 C59 45, 65 44, 66 41 C62 39, 57 39.5, 53 42 Z" fill="url(#wreathGoldBright)" />
+              <path d="M62 38 C69 40, 74 37, 74 33.5 C69 32.5, 64.5 34.5, 62 38 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M69 31 C76.5 31.5, 80 27, 78.5 23.5 C73.5 23.5, 70 26.5, 69 31 Z" fill="url(#wreathGoldBright)" />
+              <path d="M72.5 22 C79.5 21, 81 15.5, 78 12.5 C74 14, 72 17.5, 72.5 22 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M70.5 13 C76 9.5, 74.5 4.5, 70 3.5 C68 6.5, 68.5 10, 70.5 13 Z" fill="url(#wreathGoldBright)" />
+            </g>
+            <g stroke="#5c400d" stroke-width="0.5" stroke-linejoin="round">
+              <path d="M53 41 C57 36, 59 31, 57 28 C54 31.5, 52.5 36.5, 53 41 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M61 36 C65 31, 66 25.5, 63 23 C60 26.5, 59.5 32, 61 36 Z" fill="url(#wreathGoldBright)" />
+              <path d="M67.5 29 C70 23.5, 69 18, 65.5 16.5 C63.5 20.5, 64.5 25.5, 67.5 29 Z" fill="url(#wreathGoldDeep)" />
+              <path d="M70 19.5 C70 14, 67 9.5, 63.5 9.5 C63 13.5, 66 17, 70 19.5 Z" fill="url(#wreathGoldBright)" />
+              <path d="M65.5 9.5 C63.5 4.5, 58.5 2.5, 56 4.5 C58.5 7.5, 62 9.5, 65.5 9.5 Z" fill="url(#wreathGoldDeep)" />
+            </g>
+            <ellipse cx="44" cy="43.5" rx="4.2" ry="3" fill="url(#wreathGoldBright)" stroke="#5c400d" stroke-width="0.7" />
+            <circle cx="44" cy="43" r="1.2" fill="#fff8d6" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-1.5 z-10 shrink-0">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-gradient-to-b from-[#1b1915] to-[#0c0b09] border border-[#d4af37]/55 shadow-[inset_0_1px_0_rgba(255,243,196,0.2)]">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-[#e5c465] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5v9M9.5 10c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.8-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2" stroke-linecap="round" />
+          </svg>
+          <span id="hubBalanceDisplay" class="text-[13px] font-semibold tracking-tight text-[#fbf7ee] tabular-nums whitespace-nowrap">250 000</span>
+        </div>
+
+        <button id="hubMusicBtn" type="button" aria-label="Фоновая музыка" class="w-7 h-7 rounded-full bg-gradient-to-b from-[#1b1915] to-[#0c0b09] border border-[#d4af37]/50 text-[#e5c465] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,243,196,0.2)] active:scale-95 transition shrink-0">
+          <svg id="hubMusicOnIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="hubMusicOffIcon" class="w-3.5 h-3.5 hidden text-[#8d8677]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24">
+
+      <!-- ВКЛАДКА 1: КЛУБ / ЛОББИ -->
+      <section id="tab-home" class="tab-panel flex flex-col gap-4">
+
+        <div id="lobbyMemberCard" class="club-card-bronze bronze-corners rounded-2xl p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div class="shrink-0">
+              <div id="lobbyCardLabel" class="font-serif-luxury text-[22px] font-bold tracking-wide gold-text-shimmer whitespace-nowrap leading-tight mb-1">ProjectX Club</div>
+              <h1 id="lobbyPlayerName" class="text-[19px] font-bold uppercase tracking-[0.09em] text-[#fbf7ee] leading-tight">Участник клуба</h1>
+              <p class="text-xs text-[#b59e8d] mt-1">Статус: <span id="lobbyStatus" class="text-[#f8d8bc] font-semibold">Bronze</span></p>
+            </div>
+            <div class="w-[110px] flex items-center justify-center shrink-0">
+              <div id="lobbyCardEmblem" class="relative w-14 h-14 rounded-full border-2 border-[#f6e29c] bg-gradient-to-b from-[#161518] to-[#040405] ring-2 ring-[#050506]/80 flex items-center justify-center shrink-0 shadow-[0_8px_22px_rgba(0,0,0,0.88),0_0_16px_rgba(246,226,156,0.28),inset_0_1px_0_rgba(255,255,255,0.25)]">
+                <span id="lobbyLevel" class="absolute inset-0 flex items-center justify-center font-serif-luxury text-[34px] font-bold gold-text-metal leading-none text-center tabular-nums lining-nums select-none -translate-y-[1px]">1</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="lobbyCardDivider" class="hairline-bronze my-4"></div>
+
+          <button id="goToRewardsBtn" type="button" class="w-full flex items-center justify-between gap-2 text-left active:opacity-80 transition">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.14em] text-[#e4cfa3] font-semibold">Ежедневные награды</div>
+              <div id="homeDailySubtext" class="text-[11px] text-[#9e9788] mt-0.5">Доступен бонус за вход</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/45 text-[10px] font-semibold text-[#f6e29c] shrink-0">Открыть →</span>
+          </button>
+        </div>
+
+        <div class="px-1 pt-1 flex items-center justify-between">
+          <h2 class="font-serif-luxury text-lg font-semibold gold-text-metal">Игровые комнаты</h2>
+          <span class="text-[10px] uppercase tracking-[0.16em] text-[#9e9788]">3 мини-игры</span>
+        </div>
+
+        <button id="openUpgradeGameBtn" type="button" class="club-card game-bg-upgrade rounded-2xl p-4 flex items-center gap-3.5 text-left hover:border-[#f6e29c]/70 active:scale-[0.99] transition overflow-visible">
+          <span class="xmas-bulb xmas-r -top-[3px] left-[8%]" style="animation-delay:0.0s"></span>
+          <span class="xmas-bulb xmas-y -top-[3px] left-[22%]" style="animation-delay:0.3s"></span>
+          <span class="xmas-bulb xmas-g -top-[3px] left-[36%]" style="animation-delay:0.6s"></span>
+          <span class="xmas-bulb xmas-b -top-[3px] left-[50%]" style="animation-delay:0.9s"></span>
+          <span class="xmas-bulb xmas-p -top-[3px] left-[64%]" style="animation-delay:0.2s"></span>
+          <span class="xmas-bulb xmas-r -top-[3px] left-[78%]" style="animation-delay:0.5s"></span>
+          <span class="xmas-bulb xmas-y -top-[3px] left-[92%]" style="animation-delay:0.8s"></span>
+          <span class="xmas-bulb xmas-g -bottom-[3px] left-[10%]" style="animation-delay:0.4s"></span>
+          <span class="xmas-bulb xmas-b -bottom-[3px] left-[24%]" style="animation-delay:0.7s"></span>
+          <span class="xmas-bulb xmas-p -bottom-[3px] left-[38%]" style="animation-delay:1.0s"></span>
+          <span class="xmas-bulb xmas-r -bottom-[3px] left-[52%]" style="animation-delay:0.1s"></span>
+          <span class="xmas-bulb xmas-y -bottom-[3px] left-[66%]" style="animation-delay:0.4s"></span>
+          <span class="xmas-bulb xmas-g -bottom-[3px] left-[80%]" style="animation-delay:0.7s"></span>
+          <span class="xmas-bulb xmas-b -bottom-[3px] left-[92%]" style="animation-delay:1.0s"></span>
+          <span class="xmas-bulb xmas-y -left-[3px] top-[32%]" style="animation-delay:0.55s"></span>
+          <span class="xmas-bulb xmas-p -left-[3px] top-[68%]" style="animation-delay:0.95s"></span>
+          <span class="xmas-bulb xmas-r -right-[3px] top-[32%]" style="animation-delay:0.25s"></span>
+          <span class="xmas-bulb xmas-g -right-[3px] top-[68%]" style="animation-delay:0.65s"></span>
+
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#3b0764] border border-cyan-400/55 flex flex-col items-center justify-center shrink-0 shadow-[0_0_22px_rgba(34,211,238,0.28)] relative overflow-hidden">
+            <span class="text-[14px] leading-none -mb-0.5 drop-shadow-[0_0_8px_rgba(0,245,212,0.85)]" aria-hidden="true">📈</span>
+            <span class="font-sans text-[24px] font-black tracking-tighter leading-none neon-upgrade-text select-none drop-shadow-[0_0_10px_rgba(56,189,248,0.75)]">UP</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-serif-luxury text-[22px] font-bold tracking-wide leading-normal pb-1 neon-upgrade-text whitespace-nowrap">Upgrade X</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#d4af37]/20 border border-[#d4af37]/45 text-[9px] font-semibold uppercase tracking-wider text-[#f6e29c] shrink-0">Active</span>
+            </div>
+            <p class="text-[11px] text-[#9e9788] mt-0.5 leading-snug">Удача любит смелых, а мы любим Upgrade</p>
+          </div>
+          <div class="w-8 h-8 rounded-full border border-[#d4af37]/45 flex items-center justify-center text-[#f6e29c] shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </button>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button id="openCupsGameBtn" type="button" class="club-card game-bg-cups rounded-2xl p-4 text-left hover:border-[#f6e29c]/70 active:scale-[0.98] transition">
+            <div class="w-14 h-12 rounded-xl bg-gradient-to-br from-[#2a1f0b] to-[#120e07] border border-[#d4af37]/60 flex items-center justify-center text-[#f6e29c] mb-3 shadow-[0_0_14px_rgba(212,175,55,0.28)]">
+              <svg viewBox="0 0 40 24" class="w-11 h-8" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cupGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff5d0" />
+                    <stop offset="50%" stop-color="#d4af37" />
+                    <stop offset="100%" stop-color="#7a5614" />
+                  </linearGradient>
+                  <radialGradient id="ballGold" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="40%" stop-color="#fde047" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </radialGradient>
+                </defs>
+                <path d="M3 19 L5.2 9.5 C5.4 8.6 6.2 8 7.1 8 H9.9 C10.8 8 11.6 8.6 11.8 9.5 L14 19 Z" fill="url(#cupGold)" stroke="#5c400d" stroke-width="0.7" stroke-linejoin="round" />
+                <rect x="2.2" y="18.2" width="12.6" height="1.8" rx="0.9" fill="url(#cupGold)" stroke="#5c400d" stroke-width="0.5" />
+                <path d="M14.5 12.5 L16.7 3.5 C16.9 2.6 17.7 2 18.6 2 H21.4 C22.3 2 23.1 2.6 23.3 3.5 L25.5 12.5 Z" fill="url(#cupGold)" stroke="#5c400d" stroke-width="0.7" stroke-linejoin="round" />
+                <rect x="13.7" y="11.7" width="12.6" height="1.8" rx="0.9" fill="url(#cupGold)" stroke="#5c400d" stroke-width="0.5" />
+                <circle cx="20" cy="17.8" r="2.7" fill="url(#ballGold)" stroke="#78350f" stroke-width="0.5" />
+                <path d="M26 19 L28.2 9.5 C28.4 8.6 29.2 8 30.1 8 H32.9 C33.8 8 34.6 8.6 34.8 9.5 L37 19 Z" fill="url(#cupGold)" stroke="#5c400d" stroke-width="0.7" stroke-linejoin="round" />
+                <rect x="25.2" y="18.2" width="12.6" height="1.8" rx="0.9" fill="url(#cupGold)" stroke="#5c400d" stroke-width="0.5" />
+              </svg>
+            </div>
+            <div class="font-serif-luxury text-sm font-semibold gold-text-metal">Напёрстки</div>
+            <div class="text-[10px] uppercase tracking-[0.16em] text-[#e5c465] mt-0.5">Active</div>
+          </button>
+
+          <button id="openWheelGameBtn" type="button" class="club-card game-bg-wheel rounded-2xl p-4 text-left hover:border-[#f6e29c]/70 active:scale-[0.98] transition">
+            <div class="w-14 h-12 rounded-xl bg-gradient-to-br from-[#2a1f0b] to-[#120e07] border border-[#d4af37]/60 flex items-center justify-center text-[#f6e29c] mb-3 shadow-[0_0_14px_rgba(244,63,94,0.32)]">
+              <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="drumRimGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff5d0" />
+                    <stop offset="50%" stop-color="#d4af37" />
+                    <stop offset="100%" stop-color="#7a5614" />
+                  </linearGradient>
+                </defs>
+                <circle cx="24" cy="25" r="19" fill="#0d070c" stroke="url(#drumRimGold)" stroke-width="2.4" />
+                <path d="M24 25 L24 7.5 A17.5 17.5 0 0 1 39.15 16.25 Z" fill="#e11d48" stroke="#f6e29c" stroke-width="0.6" />
+                <path d="M24 25 L39.15 16.25 A17.5 17.5 0 0 1 39.15 33.75 Z" fill="#f59e0b" stroke="#f6e29c" stroke-width="0.6" />
+                <path d="M24 25 L39.15 33.75 A17.5 17.5 0 0 1 24 42.5 Z" fill="#10b981" stroke="#f6e29c" stroke-width="0.6" />
+                <path d="M24 25 L24 42.5 A17.5 17.5 0 0 1 8.85 33.75 Z" fill="#0284c7" stroke="#f6e29c" stroke-width="0.6" />
+                <path d="M24 25 L8.85 33.75 A17.5 17.5 0 0 1 8.85 16.25 Z" fill="#9333ea" stroke="#f6e29c" stroke-width="0.6" />
+                <path d="M24 25 L8.85 16.25 A17.5 17.5 0 0 1 24 7.5 Z" fill="#d4af37" stroke="#f6e29c" stroke-width="0.6" />
+                <circle cx="24" cy="6" r="1.4" fill="#fffbe6" />
+                <circle cx="40.5" cy="15.5" r="1.4" fill="#fde047" />
+                <circle cx="40.5" cy="34.5" r="1.4" fill="#fffbe6" />
+                <circle cx="24" cy="44" r="1.4" fill="#fde047" />
+                <circle cx="7.5" cy="34.5" r="1.4" fill="#fffbe6" />
+                <circle cx="7.5" cy="15.5" r="1.4" fill="#fde047" />
+                <circle cx="29.8" cy="15" r="1.9" fill="#fff5d0" opacity="0.9" />
+                <circle cx="35.5" cy="25" r="1.9" fill="#fff5d0" opacity="0.9" />
+                <circle cx="29.8" cy="35" r="1.9" fill="#fff5d0" opacity="0.9" />
+                <circle cx="18.2" cy="35" r="1.9" fill="#fff5d0" opacity="0.9" />
+                <circle cx="12.5" cy="25" r="1.9" fill="#fff5d0" opacity="0.9" />
+                <circle cx="18.2" cy="15" r="1.9" fill="#fff5d0" opacity="0.9" />
+                <path d="M24 10.5 L20.2 3.2 H27.8 Z" fill="#fef08a" stroke="#78350f" stroke-width="0.9" stroke-linejoin="round" />
+                <circle cx="24" cy="25" r="5" fill="#18120c" stroke="#f6e29c" stroke-width="1.6" />
+                <circle cx="24" cy="25" r="2" fill="#fde047" />
+              </svg>
+            </div>
+            <div class="font-serif-luxury text-sm font-semibold gold-text-metal">Крутите барабан</div>
+            <div class="text-[10px] uppercase tracking-[0.16em] text-[#e5c465] mt-0.5">Active</div>
+          </button>
+        </div>
+
+        <div class="club-card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-[#9da89f]">Коллекция сокровищ</div>
+            <div class="text-sm font-semibold text-[#f4efe6] mt-0.5">
+              Предметов: <span id="homeInvCount" class="text-[#e4cfa3]">0</span> • Оценка: <span id="homeInvValue" class="text-[#e4cfa3] tabular-nums">0</span>
+            </div>
+          </div>
+          <span class="text-lg text-[#c8a96e]">♠</span>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 2: ЕЖЕДНЕВНЫЕ НАГРАДЫ -->
+      <section id="tab-rewards" class="tab-panel hidden flex-col gap-4">
+        <div class="px-1">
+          <h2 class="font-serif-luxury text-2xl font-semibold text-[#f4efe6]">Ежедневные награды</h2>
+          <p class="text-xs text-[#9da89f] mt-1">Заходите в клуб каждый день, чтобы увеличивать серию и получать больше кредитов.</p>
+        </div>
+        <div id="dailyRewardsGrid" class="grid grid-cols-3 gap-2.5"></div>
+        <button id="claimDailyBtn" type="button" class="gold-btn w-full py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-[0.16em] active:scale-[0.99] transition">
+          Забрать награду дня
+        </button>
+        <div id="dailyTimerNote" class="text-center text-[11px] text-[#9da89f]"></div>
+      </section>
+
+      <!-- ВКЛАДКА 3: ЕЖЕДНЕВНЫЕ ЗАДАНИЯ -->
+      <section id="tab-quests" class="tab-panel hidden flex-col gap-4">
+        <div class="px-1">
+          <h2 class="font-serif-luxury text-2xl font-semibold text-[#f4efe6]">Обязанность дня</h2>
+          <p class="text-xs text-[#9da89f] mt-1">Выполняйте задания в мини-играх и получайте дополнительные кредиты и опыт.</p>
+        </div>
+        <div id="questsList" class="flex flex-col gap-3"></div>
+      </section>
+
+      <!-- ВКЛАДКА 4: ПРОФИЛЬ И СТАТИСТИКА -->
+      <section id="tab-profile" class="tab-panel hidden flex-col gap-4">
+        <div id="profileMemberCard" class="club-card-bronze bronze-corners rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div id="profileBrandLabel" class="font-serif-luxury text-[22px] font-bold tracking-wide gold-text-shimmer whitespace-nowrap leading-tight">ProjectX Club</div>
+              <div class="text-[9px] uppercase tracking-[0.2em] text-[#9e9788] mt-0.5">Личная клубная карта</div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <svg viewBox="0 0 88 54" class="w-12 h-8 drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)] shrink-0" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="profileWreathBright" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff8d6" />
+                    <stop offset="40%" stop-color="#e5c465" />
+                    <stop offset="78%" stop-color="#b58625" />
+                    <stop offset="100%" stop-color="#6b4d12" />
+                  </linearGradient>
+                  <linearGradient id="profileWreathDeep" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#7a5614" />
+                    <stop offset="45%" stop-color="#c99b35" />
+                    <stop offset="85%" stop-color="#f6e29c" />
+                    <stop offset="100%" stop-color="#fff6cf" />
+                  </linearGradient>
+                  <linearGradient id="profileWreathStem" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#8c6a1f" />
+                    <stop offset="50%" stop-color="#f6e29c" />
+                    <stop offset="100%" stop-color="#d4af37" />
+                  </linearGradient>
+                </defs>
+                <g>
+                  <path d="M44 43 L34 51 L38 52 L44 46.5 L50 52 L54 51 Z" fill="url(#profileWreathBright)" stroke="#5c400d" stroke-width="0.6" />
+                  <path d="M41 43 C23 41, 12 27, 17 12 C19.5 6.5, 25 4, 29 3" stroke="url(#profileWreathStem)" stroke-width="2" stroke-linecap="round" />
+                  <g stroke="#5c400d" stroke-width="0.55" stroke-linejoin="round">
+                    <path d="M35 42 C29 45, 23 44, 22 41 C26 39, 31 39.5, 35 42 Z" fill="url(#profileWreathBright)" />
+                    <path d="M26 38 C19 40, 14 37, 14 33.5 C19 32.5, 23.5 34.5, 26 38 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M19 31 C11.5 31.5, 8 27, 9.5 23.5 C14.5 23.5, 18 26.5, 19 31 Z" fill="url(#profileWreathBright)" />
+                    <path d="M15.5 22 C8.5 21, 7 15.5, 10 12.5 C14 14, 16 17.5, 15.5 22 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M17.5 13 C12 9.5, 13.5 4.5, 18 3.5 C20 6.5, 19.5 10, 17.5 13 Z" fill="url(#profileWreathBright)" />
+                  </g>
+                  <g stroke="#5c400d" stroke-width="0.5" stroke-linejoin="round">
+                    <path d="M35 41 C31 36, 29 31, 31 28 C34 31.5, 35.5 36.5, 35 41 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M27 36 C23 31, 22 25.5, 25 23 C28 26.5, 28.5 32, 27 36 Z" fill="url(#profileWreathBright)" />
+                    <path d="M20.5 29 C18 23.5, 19 18, 22.5 16.5 C24.5 20.5, 23.5 25.5, 20.5 29 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M18 19.5 C18 14, 21 9.5, 24.5 9.5 C25 13.5, 22 17, 18 19.5 Z" fill="url(#profileWreathBright)" />
+                    <path d="M22.5 9.5 C24.5 4.5, 29.5 2.5, 32 4.5 C29.5 7.5, 26 9.5, 22.5 9.5 Z" fill="url(#profileWreathDeep)" />
+                  </g>
+                  <path d="M47 43 C65 41, 76 27, 71 12 C68.5 6.5, 63 4, 59 3" stroke="url(#profileWreathStem)" stroke-width="2" stroke-linecap="round" />
+                  <g stroke="#5c400d" stroke-width="0.55" stroke-linejoin="round">
+                    <path d="M53 42 C59 45, 65 44, 66 41 C62 39, 57 39.5, 53 42 Z" fill="url(#profileWreathBright)" />
+                    <path d="M62 38 C69 40, 74 37, 74 33.5 C69 32.5, 64.5 34.5, 62 38 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M69 31 C76.5 31.5, 80 27, 78.5 23.5 C73.5 23.5, 70 26.5, 69 31 Z" fill="url(#profileWreathBright)" />
+                    <path d="M72.5 22 C79.5 21, 81 15.5, 78 12.5 C74 14, 72 17.5, 72.5 22 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M70.5 13 C76 9.5, 74.5 4.5, 70 3.5 C68 6.5, 68.5 10, 70.5 13 Z" fill="url(#profileWreathBright)" />
+                  </g>
+                  <g stroke="#5c400d" stroke-width="0.5" stroke-linejoin="round">
+                    <path d="M53 41 C57 36, 59 31, 57 28 C54 31.5, 52.5 36.5, 53 41 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M61 36 C65 31, 66 25.5, 63 23 C60 26.5, 59.5 32, 61 36 Z" fill="url(#profileWreathBright)" />
+                    <path d="M67.5 29 C70 23.5, 69 18, 65.5 16.5 C63.5 20.5, 64.5 25.5, 67.5 29 Z" fill="url(#profileWreathDeep)" />
+                    <path d="M70 19.5 C70 14, 67 9.5, 63.5 9.5 C63 13.5, 66 17, 70 19.5 Z" fill="url(#profileWreathBright)" />
+                    <path d="M65.5 9.5 C63.5 4.5, 58.5 2.5, 56 4.5 C58.5 7.5, 62 9.5, 65.5 9.5 Z" fill="url(#profileWreathDeep)" />
+                  </g>
+                  <ellipse cx="44" cy="43.5" rx="4.2" ry="3" fill="url(#profileWreathBright)" stroke="#5c400d" stroke-width="0.7" />
+                  <circle cx="44" cy="43" r="1.2" fill="#fff8d6" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div id="profileCardDivider" class="hairline-bronze"></div>
+
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[9px] uppercase tracking-[0.2em] text-[#9e9788] mb-0.5">Владелец карты</div>
+              <div id="profileUsername" class="font-serif-luxury text-[22px] font-bold tracking-wide text-[#fbf7ee] truncate leading-tight">Участник клуба</div>
+              <div id="profileRankLine" class="text-[11px] uppercase tracking-[0.16em] text-[#e6b07e] mt-1 font-semibold">
+                <span id="profileRankName">Bronze Member</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 shrink-0">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#9e9788] font-medium">Уровень</span>
+              <span id="profileLevel" class="font-serif-luxury text-2xl font-bold bronze-text-metal tabular-nums leading-none">1</span>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="text-[#9da89f]">Опыт клуба (XP)</span>
+              <span id="profileXpText" class="text-[#e4cfa3] font-medium tabular-nums">0 / 100</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#0b1310] border border-[#c8a96e]/25 overflow-hidden">
+              <div id="profileXpBar" class="h-full rounded-full bg-gradient-to-r from-[#8e723d] to-[#e4cfa3] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-1 pt-1">
+          <h3 class="font-serif-luxury text-lg font-semibold text-[#f4efe6]">Статистика</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="club-card rounded-2xl p-4">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#9da89f]">Всего раундов</div>
+            <div id="statTotalGames" class="font-serif-luxury text-2xl font-semibold text-[#f4efe6] mt-1 tabular-nums">0</div>
+          </div>
+          <div class="club-card rounded-2xl p-4">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#9da89f]">Побед</div>
+            <div id="statTotalWins" class="font-serif-luxury text-2xl font-semibold text-[#e4cfa3] mt-1 tabular-nums">0</div>
+          </div>
+          <div class="club-card rounded-2xl p-4">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#9da89f]">Винрейт</div>
+            <div id="statWinRate" class="font-serif-luxury text-2xl font-semibold text-[#f4efe6] mt-1 tabular-nums">0%</div>
+          </div>
+          <div class="club-card rounded-2xl p-4">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-[#9da89f]">Текущая серия</div>
+            <div id="statStreak" class="font-serif-luxury text-2xl font-semibold text-[#e4cfa3] mt-1 tabular-nums">0</div>
+          </div>
+        </div>
+
+        <div class="club-card rounded-2xl p-4 flex flex-col gap-2.5">
+          <label for="profilePlayerIdInput" class="text-[11px] uppercase tracking-[0.14em] text-[#c8a96e]">Ник или ID в Дурак Онлайн</label>
+          <div class="flex items-center gap-2">
+            <input id="profilePlayerIdInput" type="text" placeholder="@pro_durak или #482910" class="flex-1 bg-[#0b1310] border border-[#c8a96e]/35 focus:border-[#e4cfa3] rounded-xl px-3.5 py-2.5 text-sm text-[#f4efe6] outline-none transition" />
+            <button id="saveProfileIdBtn" type="button" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
+              Сохранить
+            </button>
+          </div>
+          <p class="text-[11px] text-[#9da89f]">Используется во всех мини-играх и при выводе выигранных сокровищ.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+    <nav class="fixed sm:absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-[#08080a]/96 backdrop-blur-md border-t border-[#d4af37]/35 px-2 pt-2 pb-3 grid grid-cols-4 gap-1 z-30 shadow-[0_-8px_24px_rgba(0,0,0,0.7)]">
+      <button type="button" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-[#f6e29c] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <span class="text-[10px] font-medium tracking-wide">Клуб</span>
+      </button>
+
+      <button type="button" data-tab="rewards" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-[#8d8677] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+        <span class="text-[10px] font-medium tracking-wide">Награды</span>
+      </button>
+
+      <button type="button" data-tab="quests" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-[#8d8677] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[10px] font-medium tracking-wide">Задания</span>
+      </button>
+
+      <button type="button" data-tab="profile" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-[#8d8677] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span class="text-[10px] font-medium tracking-wide">Профиль</span>
+      </button>
+    </nav>
+
+    <div id="clubToast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-[#14241d] border border-[#c8a96e]/60 text-xs font-medium text-[#f4efe6] shadow-2xl opacity-0 transition-opacity duration-200 max-w-[90%] text-center">
+      Уведомление
+    </div>
+
+  </div>
+
+  <script>
+    const GAME_STORAGE_KEY = 'durak_upgrade_neon_save_v1';
+    const HUB_STORAGE_KEY = 'durak_club_hub_v1';
+
+    const DAILY_REWARDS = [
+      { day: 1, credits: 5000, label: '5 000' },
+      { day: 2, credits: 10000, label: '10 000' },
+      { day: 3, credits: 15000, label: '15 000' },
+      { day: 4, credits: 25000, label: '25 000' },
+      { day: 5, credits: 35000, label: '35 000' },
+      { day: 6, credits: 50000, label: '50 000' },
+      { day: 7, credits: 100000, label: '100 000' }
+    ];
+
+    const DEFAULT_QUESTS = [
+      { id: 'q_visit', title: 'Визит в клуб', desc: 'Зайдите в личный кабинет сегодня', target: 1, reward: 5000, xp: 20, claimed: false },
+      { id: 'q_play_3', title: 'Разминка за столом', desc: 'Сыграйте 3 раунда в «Upgrade X»', target: 3, reward: 15000, xp: 40, claimed: false },
+      { id: 'q_win_1', title: 'Первая победа', desc: 'Выиграйте 1 раунд в любой мини-игре', target: 1, reward: 20000, xp: 50, claimed: false },
+      { id: 'q_bind_id', title: 'Именная карта', desc: 'Укажите свой Ник или ID в профиле', target: 1, reward: 10000, xp: 30, claimed: false },
+      { id: 'q_cups_3', title: 'Мастер напёрстков', desc: 'Сыграйте 3 раунда в «Напёрстки»', target: 3, reward: 15000, xp: 40, claimed: false },
+      { id: 'q_wheel_1', title: 'Колесо фортуны', desc: 'Покрутите барабан 1 раз сегодня', target: 1, reward: 10000, xp: 30, claimed: false },
+      { id: 'q_win_3', title: 'Серия побед', desc: 'Выиграйте 3 раунда в любой мини-игре', target: 3, reward: 25000, xp: 60, claimed: false }
+    ];
+
+    let gameData = { balance: 250000, inventory: [], history: [], winStreak: 0, playerId: '' };
+    let hubData = { xp: 0, level: 1, dailyStreak: 1, lastDailyClaim: '', questsDate: '', claimedQuestIds: [] };
+
+    function dateKey(d) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function todayKey() { return dateKey(new Date()); }
+    function yesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return dateKey(d); }
+
+    function todayRounds() {
+      const today = todayKey();
+      return gameData.history.filter((h) => h.ts && dateKey(new Date(h.ts)) === today);
+    }
+
+    function rollDay() {
+      const today = todayKey();
+      const claimed = hubData.claimedQuestIds || [];
+      if (claimed.includes('q_bind_id')) hubData.bindIdClaimed = true;
+      if (hubData.questsDate !== today) {
+        hubData.questsDate = today;
+        hubData.claimedQuestIds = [];
+      }
+      const last = hubData.lastDailyClaim;
+      if (last && last !== today && last !== yesterdayKey()) hubData.dailyStreak = 1;
+      saveHubData();
+    }
+
+    function addCredits(amount) {
+      gameData.balance += amount;
+      saveGameBalanceAndId();
+    }
+    function formatNumber(num) { return Math.floor(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+    function loadAllData() {
+      try {
+        const rawGame = localStorage.getItem(GAME_STORAGE_KEY);
+        if (rawGame) {
+          const parsed = JSON.parse(rawGame);
+          gameData.balance = typeof parsed.balance === 'number' ? parsed.balance : 250000;
+          gameData.inventory = Array.isArray(parsed.inventory) ? parsed.inventory : [];
+          gameData.history = Array.isArray(parsed.history) ? parsed.history : [];
+          gameData.winStreak = Number(parsed.winStreak) || 0;
+          gameData.playerId = typeof parsed.playerId === 'string' ? parsed.playerId : '';
+        }
+      } catch (_) {}
+
+      try {
+        const rawHub = localStorage.getItem(HUB_STORAGE_KEY);
+        if (rawHub) hubData = { ...hubData, ...JSON.parse(rawHub) };
+      } catch (_) {}
+    }
+
+    function saveGameBalanceAndId() {
+      try {
+        const raw = localStorage.getItem(GAME_STORAGE_KEY);
+        const existing = raw ? JSON.parse(raw) : {};
+        existing.balance = gameData.balance;
+        existing.playerId = gameData.playerId;
+        localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(existing));
+      } catch (_) {}
+    }
+
+    function saveHubData() {
+      try { localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(hubData)); } catch (_) {}
+    }
+
+    let clubToastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById('clubToast');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(clubToastTimer);
+      clubToastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function getQuestProgress(questId) {
+      if (questId === 'q_visit') return 1;
+      if (questId === 'q_play_3') {
+        return Math.min(3, todayRounds().filter((h) => !h.game || h.game === 'upgrade').length);
+      }
+      if (questId === 'q_win_1') return todayRounds().some((h) => h.won) ? 1 : 0;
+      if (questId === 'q_bind_id') return gameData.playerId.trim().length > 0 ? 1 : 0;
+      if (questId === 'q_cups_3') {
+        return Math.min(3, todayRounds().filter((h) => h.game === 'cups').length);
+      }
+      if (questId === 'q_wheel_1') {
+        return todayRounds().some((h) => h.game === 'wheel') ? 1 : 0;
+      }
+      if (questId === 'q_win_3') {
+        return Math.min(3, todayRounds().filter((h) => h.won).length);
+      }
+      return 0;
+    }
+
+    function renderRewards() {
+      const grid = document.getElementById('dailyRewardsGrid');
+      const claimBtn = document.getElementById('claimDailyBtn');
+      const note = document.getElementById('dailyTimerNote');
+      const homeSub = document.getElementById('homeDailySubtext');
+      const today = todayKey();
+      const claimedToday = hubData.lastDailyClaim === today;
+
+      if (grid) {
+        grid.innerHTML = DAILY_REWARDS.map((r) => {
+          const isCurrent = !claimedToday && r.day === hubData.dailyStreak;
+          const doneDays = claimedToday && hubData.dailyStreak === 1 ? 7 : hubData.dailyStreak - 1;
+          const isPast = r.day <= doneDays;
+          const isDay7 = r.day === 7;
+          return `
+            <div class="club-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 ${isDay7 ? 'col-span-3 flex-row justify-between px-4' : ''} ${isCurrent ? 'border-[#f6e29c] shadow-[0_0_16px_rgba(246,226,156,0.28)]' : ''} ${isPast ? 'opacity-55' : ''}">
+              <div class="text-[10px] uppercase tracking-[0.14em] text-[#c8a96e]">День ${r.day}</div>
+              <div class="font-serif-luxury text-base font-bold ${isCurrent ? 'gold-text-metal' : 'text-[#fbf7ee]'} tabular-nums">+${r.label}</div>
+              <div class="text-[10px] text-[#9da89f]">${isPast ? 'Получено' : isCurrent ? 'Доступно' : 'Скоро'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (claimBtn) {
+        claimBtn.disabled = claimedToday;
+        claimBtn.textContent = claimedToday ? 'Награда уже получена сегодня' : `Забрать награду (${(DAILY_REWARDS[hubData.dailyStreak - 1] || DAILY_REWARDS[0]).label})`;
+      }
+      if (note) note.textContent = claimedToday ? 'Возвращайтесь завтра за следующей наградой серии.' : 'Награда обновится на следующий день после получения.';
+      if (homeSub) homeSub.textContent = claimedToday ? 'Награда за сегодня уже получена' : 'Доступен бонус за вход';
+    }
+
+    function addXp(amount) {
+      hubData.xp += amount;
+      while (hubData.xp >= hubData.level * 100) {
+        hubData.xp -= hubData.level * 100;
+        hubData.level += 1;
+        showToast(`Поздравляем! Новый уровень клуба: ${hubData.level}`);
+      }
+      saveHubData();
+    }
+
+    function getRankName(level) {
+      if (level >= 10) return 'Founders Circle';
+      if (level >= 7) return 'Gold Member';
+      if (level >= 4) return 'Silver Member';
+      return 'Bronze Member';
+    }
+
+    function applyMemberCardTheme(level) {
+      const isBronze = level < 4;
+      const isSilver = level >= 4 && level < 7;
+      const headerTierLabel = document.getElementById('headerTierLabel');
+      if (headerTierLabel) {
+        headerTierLabel.className = isBronze
+          ? 'text-[9.5px] uppercase tracking-[0.18em] font-semibold bronze-text-metal whitespace-nowrap'
+          : isSilver
+            ? 'text-[9.5px] uppercase tracking-[0.18em] font-semibold silver-text-metal whitespace-nowrap'
+            : 'text-[9.5px] uppercase tracking-[0.18em] font-semibold gold-text-metal whitespace-nowrap';
+      }
+      const lobbyCard = document.getElementById('lobbyMemberCard');
+      const lobbyLabel = document.getElementById('lobbyCardLabel');
+      const lobbyEmblem = document.getElementById('lobbyCardEmblem');
+      const lobbyLevelEl = document.getElementById('lobbyLevel');
+      const lobbyDivider = document.getElementById('lobbyCardDivider');
+      const profileCard = document.getElementById('profileMemberCard');
+      const profileBrandLabel = document.getElementById('profileBrandLabel');
+      const profileLevelEl = document.getElementById('profileLevel');
+      const profileCardDivider = document.getElementById('profileCardDivider');
+      const profileRankLine = document.getElementById('profileRankLine');
+
+      if (lobbyCard) lobbyCard.className = isBronze ? 'club-card-bronze bronze-corners rounded-2xl p-5 relative overflow-hidden' : 'club-card-gold gold-corners rounded-2xl p-5 relative overflow-hidden';
+      if (lobbyLabel) lobbyLabel.className = 'font-serif-luxury text-[22px] font-bold tracking-wide gold-text-shimmer whitespace-nowrap leading-tight mb-1';
+      if (lobbyEmblem) lobbyEmblem.className = 'relative w-14 h-14 rounded-full border-2 border-[#f6e29c] bg-gradient-to-b from-[#161518] to-[#040405] ring-2 ring-[#050506]/80 flex items-center justify-center shrink-0 shadow-[0_8px_22px_rgba(0,0,0,0.88),0_0_16px_rgba(246,226,156,0.28),inset_0_1px_0_rgba(255,255,255,0.25)]';
+      if (lobbyLevelEl) lobbyLevelEl.className = 'absolute inset-0 flex items-center justify-center font-serif-luxury text-[34px] font-bold gold-text-metal leading-none text-center tabular-nums lining-nums select-none -translate-y-[1px]';
+      if (lobbyDivider) lobbyDivider.className = isBronze ? 'hairline-bronze my-4' : 'hairline-gold my-4';
+      if (profileCard) profileCard.className = isBronze ? 'club-card-bronze bronze-corners rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden' : 'club-card-gold gold-corners rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden';
+      if (profileBrandLabel) profileBrandLabel.className = 'font-serif-luxury text-[22px] font-bold tracking-wide gold-text-shimmer whitespace-nowrap leading-tight';
+      if (profileLevelEl) profileLevelEl.className = isBronze ? 'font-serif-luxury text-2xl font-bold bronze-text-metal tabular-nums' : (isSilver ? 'font-serif-luxury text-2xl font-bold silver-text-metal tabular-nums' : 'font-serif-luxury text-2xl font-bold gold-text-metal tabular-nums');
+      if (profileCardDivider) profileCardDivider.className = isBronze ? 'hairline-bronze' : 'hairline-gold';
+      if (profileRankLine) profileRankLine.className = isBronze ? 'text-[11px] uppercase tracking-[0.16em] text-[#e6b07e] mt-1 font-semibold' : (isSilver ? 'text-[11px] uppercase tracking-[0.16em] silver-text-metal mt-1 font-semibold' : 'text-[11px] uppercase tracking-[0.16em] gold-text-metal mt-1 font-semibold');
+    }
+
+    function renderQuests() {
+      const list = document.getElementById('questsList');
+      list.innerHTML = DEFAULT_QUESTS.map((q) => {
+        const progress = getQuestProgress(q.id);
+        const isCompleted = progress >= q.target;
+        const isClaimed = hubData.claimedQuestIds.includes(q.id) || (q.id === 'q_bind_id' && hubData.bindIdClaimed);
+        const pct = Math.min(100, Math.round((progress / q.target) * 100));
+        return `
+          <div class="club-card rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-serif-luxury italic text-xl font-semibold text-[#f4efe6] leading-snug">${q.title}</div>
+                <div class="italic text-sm text-[#c7c0b4] mt-1 leading-snug">${q.desc}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs font-semibold text-[#e4cfa3]">+${formatNumber(q.reward)}</div>
+                <div class="text-[10px] text-[#9da89f]">+${q.xp} XP</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-1.5 rounded-full bg-[#0b1310] overflow-hidden border border-[#c8a96e]/20">
+                <div class="h-full bg-gradient-to-r from-[#8e723d] to-[#e4cfa3]" style="width:${pct}%"></div>
+              </div>
+              <span class="text-[11px] text-[#9da89f] tabular-nums w-9 text-right">${progress}/${q.target}</span>
+              <button type="button" data-claim-quest="${q.id}" ${(!isCompleted || isClaimed) ? 'disabled' : ''} class="gold-btn px-3.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition">
+                ${isClaimed ? 'Готово' : isCompleted ? 'Забрать' : 'В процессе'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-claim-quest]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-claim-quest');
+          const quest = DEFAULT_QUESTS.find((x) => x.id === id);
+          rollDay();
+          if (!quest || hubData.claimedQuestIds.includes(id) || (id === 'q_bind_id' && hubData.bindIdClaimed)) return;
+          if (getQuestProgress(id) < quest.target) return;
+          hubData.claimedQuestIds.push(id);
+          if (id === 'q_bind_id') hubData.bindIdClaimed = true;
+          addCredits(quest.reward);
+          addXp(quest.xp);
+          saveHubData();
+          showToast(`Получено +${formatNumber(quest.reward)} кредитов и +${quest.xp} XP`);
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      rollDay();
+      const displayName = gameData.playerId.trim() || 'Участник клуба';
+      const rankName = getRankName(hubData.level);
+
+      document.getElementById('hubBalanceDisplay').textContent = formatNumber(gameData.balance);
+      document.getElementById('lobbyPlayerName').textContent = displayName;
+      document.getElementById('lobbyLevel').textContent = String(hubData.level);
+      document.getElementById('lobbyStatus').textContent = rankName.replace(' Member', '');
+      document.getElementById('headerTierLabel').textContent = rankName;
+      applyMemberCardTheme(hubData.level);
+
+      const invCount = Array.isArray(gameData.inventory) ? gameData.inventory.length : 0;
+      document.getElementById('homeInvCount').textContent = String(invCount);
+      document.getElementById('homeInvValue').textContent = invCount > 0 ? 'В коллекции' : '0';
+
+      document.getElementById('profileUsername').textContent = displayName;
+      document.getElementById('profileLevel').textContent = String(hubData.level);
+      document.getElementById('profileRankName').textContent = rankName;
+      const xpNeed = hubData.level * 100;
+      document.getElementById('profileXpText').textContent = `${hubData.xp} / ${xpNeed}`;
+      document.getElementById('profileXpBar').style.width = `${Math.min(100, Math.round((hubData.xp / xpNeed) * 100))}%`;
+
+      const totalGames = gameData.history.length;
+      const totalWins = gameData.history.filter((h) => h.won).length;
+      const winRate = totalGames > 0 ? Math.round((totalWins / totalGames) * 100) : 0;
+      document.getElementById('statTotalGames').textContent = String(totalGames);
+      document.getElementById('statTotalWins').textContent = String(totalWins);
+      document.getElementById('statWinRate').textContent = `${winRate}%`;
+      document.getElementById('statStreak').textContent = String(gameData.winStreak);
+
+      const idInput = document.getElementById('profilePlayerIdInput');
+      if (idInput && document.activeElement !== idInput) idInput.value = gameData.playerId;
+
+      renderRewards();
+      renderQuests();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('main > section').forEach((sec) => {
+        sec.classList.add('hidden');
+        sec.classList.remove('flex');
+      });
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      }
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('text-[#f6e29c]', isActive);
+        btn.classList.toggle('text-[#8d8677]', !isActive);
+      });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+    document.getElementById('goToRewardsBtn').addEventListener('click', () => switchTab('rewards'));
+
+    function buildGameUrl(fileName) {
+      try {
+        const base = window.location.href.split('#')[0].split('?')[0];
+        const dir = base.endsWith('/') ? base : base.slice(0, base.lastIndexOf('/') + 1);
+        return new URL(fileName, dir).toString();
+      } catch (_) {
+        return fileName;
+      }
+    }
+
+    function openMiniGame(fileName, title) {
+      try {
+        if (
+          window.location.protocol === 'about:' ||
+          window.location.protocol === 'blob:' ||
+          window.location.protocol === 'data:'
+        ) {
+          showToast(`«${title}» откроется после публикации на GitHub Pages (${fileName})`);
+          return;
+        }
+        saveGameBalanceAndId();
+        saveHubData();
+        const targetUrl = buildGameUrl(fileName);
+        window.location.assign(targetUrl);
+      } catch (_) {
+        showToast(`Не удалось открыть «${title}». Проверьте файл ${fileName} в репозитории.`);
+      }
+    }
+
+    document.getElementById('openUpgradeGameBtn').addEventListener('click', () => {
+      openMiniGame('durak_upgrade_neon.html', 'Upgrade X');
+    });
+    const openCupsGameBtn = document.getElementById('openCupsGameBtn');
+    if (openCupsGameBtn) {
+      openCupsGameBtn.addEventListener('click', () => {
+        openMiniGame('durak_cups.html', 'Напёрстки');
+      });
+    }
+    const openWheelGameBtn = document.getElementById('openWheelGameBtn');
+    if (openWheelGameBtn) {
+      openWheelGameBtn.addEventListener('click', () => {
+        openMiniGame('durak_wheel.html', 'Крутите барабан');
+      });
+    }
+
+    document.getElementById('claimDailyBtn').addEventListener('click', () => {
+      rollDay();
+      const today = todayKey();
+      if (hubData.lastDailyClaim === today) return;
+      const reward = DAILY_REWARDS[hubData.dailyStreak - 1] || DAILY_REWARDS[0];
+      addCredits(reward.credits);
+      hubData.lastDailyClaim = today;
+      hubData.dailyStreak = hubData.dailyStreak >= 7 ? 1 : hubData.dailyStreak + 1;
+      addXp(25);
+      saveHubData();
+      showToast(`Начислено +${reward.label} кредитов и +25 XP`);
+      renderAll();
+    });
+
+    document.getElementById('saveProfileIdBtn').addEventListener('click', () => {
+      const val = document.getElementById('profilePlayerIdInput').value.trim();
+      gameData.playerId = val;
+      saveGameBalanceAndId();
+      showToast(val ? 'Ник/ID успешно сохранён' : 'Поле очищено');
+      renderAll();
+    });
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      try {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      } catch (_) {}
+    }
+
+    class LoungeMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.interval = null;
+        this.started = false;
+        this.muted = localStorage.getItem('projectx_hub_muted') === '1';
+        this.step = 0;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.muted ? 0 : 0.18, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        if (!this.started) this.startLoop();
+      }
+      startLoop() {
+        if (!this.ctx || this.started) return;
+        this.started = true;
+        const chords = [
+          { bass: 73.42, staccato: [293.66, 349.23, 440.0, 349.23, 293.66, 440.0, 523.25, 440.0] },
+          { bass: 58.27, staccato: [233.08, 293.66, 349.23, 293.66, 233.08, 349.23, 466.16, 349.23] },
+          { bass: 98.0, staccato: [196.0, 233.08, 293.66, 233.08, 196.0, 293.66, 392.0, 293.66] },
+          { bass: 55.0, staccato: [220.0, 277.18, 329.63, 277.18, 220.0, 329.63, 440.0, 329.63] }
+        ];
+        const playTimpani = (time, freq, vol = 0.38) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq * 1.35, time);
+          osc.frequency.exponentialRampToValueAtTime(freq, time + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.85, time + 0.32);
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(vol, time + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.38);
+          osc.connect(gain); gain.connect(this.masterGain);
+          osc.start(time); osc.stop(time + 0.4);
+        };
+        const playStringStaccato = (time, freq, isAccent = false) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, time);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(isAccent ? 1800 : 1250, time);
+          filter.frequency.exponentialRampToValueAtTime(420, time + 0.16);
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(isAccent ? 0.085 : 0.055, time + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+          osc.connect(filter); filter.connect(gain); gain.connect(this.masterGain);
+          osc.start(time); osc.stop(time + 0.2);
+        };
+        const playBrassPad = (time, notes) => {
+          notes.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, time);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(750, time);
+            filter.frequency.linearRampToValueAtTime(1150, time + 0.45);
+            filter.frequency.exponentialRampToValueAtTime(520, time + 1.9);
+            gain.gain.setValueAtTime(0.001, time);
+            gain.gain.linearRampToValueAtTime(0.032, time + 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 1.95);
+            osc.connect(filter); filter.connect(gain); gain.connect(this.masterGain);
+            osc.start(time); osc.stop(time + 2.0);
+          });
+        };
+        const playStep = () => {
+          if (!this.ctx || !this.masterGain || this.muted) { this.step = (this.step + 1) % 32; return; }
+          const now = this.ctx.currentTime;
+          const barIndex = Math.floor(this.step / 8) % chords.length;
+          const stepInBar = this.step % 8;
+          const chord = chords[barIndex];
+          if (stepInBar === 0) {
+            playTimpani(now, chord.bass, 0.42);
+            playBrassPad(now, [chord.bass * 2, chord.staccato[0], chord.staccato[1], chord.staccato[2]]);
+          } else if (stepInBar === 3 || stepInBar === 6) {
+            playTimpani(now, chord.bass, 0.26);
+          }
+          playStringStaccato(now, chord.staccato[stepInBar], stepInBar % 3 === 0);
+          if (stepInBar % 2 === 0) playStringStaccato(now, chord.bass * 2, stepInBar === 0);
+          this.step = (this.step + 1) % 32;
+        };
+        playStep();
+        this.interval = setInterval(playStep, 255);
+      }
+      toggleMute() {
+        this.muted = !this.muted;
+        localStorage.setItem('projectx_hub_muted', this.muted ? '1' : '0');
+        if (!this.ctx && !this.muted) this.init();
+        if (this.masterGain && this.ctx) this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.18, this.ctx.currentTime, 0.15);
+        this.updateIcon();
+      }
+      updateIcon() {
+        const onIcon = document.getElementById('hubMusicOnIcon');
+        const offIcon = document.getElementById('hubMusicOffIcon');
+        if (onIcon) onIcon.classList.toggle('hidden', this.muted);
+        if (offIcon) offIcon.classList.toggle('hidden', !this.muted);
+      }
+    }
+
+    const loungeMusic = new LoungeMusicEngine();
+    loungeMusic.updateIcon();
+    const hubMusicBtn = document.getElementById('hubMusicBtn');
+    if (hubMusicBtn) {
+      hubMusicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        loungeMusic.toggleMute();
+        showToast(loungeMusic.muted ? 'Музыка клуба выключена' : 'Музыка клуба включена');
+      });
+    }
+    document.addEventListener('pointerdown', () => {
+      if (!loungeMusic.started && !loungeMusic.muted) loungeMusic.init();
+    }, { once: true });
+
+    loadAllData();
+    renderAll();
+  </script>
+</body>
+</html>
