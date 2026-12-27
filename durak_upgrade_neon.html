@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectX Club — Upgrade X</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #05050a;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(0, 245, 212, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 46, 147, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #0b0b18 0%, #05050a 60%, #090612 100%);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif-luxury { font-family: 'Playfair Display', Georgia, serif; }
+    .neon-text {
+      background: linear-gradient(90deg, #00f5d4 0%, #38bdf8 50%, #ff2e93 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .neon-card {
+      background: linear-gradient(180deg, rgba(16, 18, 34, 0.96) 0%, rgba(8, 9, 18, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.7);
+    }
+    .neon-btn {
+      background: linear-gradient(90deg, #00f5d4 0%, #38bdf8 50%, #ff2e93 100%);
+      color: #05050a;
+      font-weight: 800;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+    }
+    .neon-btn:disabled {
+      background: #1e293b;
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+    }
+    .needle-wrap {
+      position: absolute;
+      inset: 0;
+      transform: rotate(0deg);
+      transition: transform 3.2s cubic-bezier(0.14, 0.85, 0.22, 1);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:items-center sm:py-5">
+  <div class="w-full max-w-[440px] min-h-screen sm:min-h-0 flex flex-col relative pb-6">
+
+    <!-- ШАПКА -->
+    <header class="px-4 pt-4 pb-3 bg-[#070712]/95 backdrop-blur-md border-b border-cyan-400/25 flex items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <button id="backBtn" type="button" aria-label="Назад в клуб" class="w-9 h-9 rounded-full bg-slate-900 border border-cyan-400/40 text-cyan-200 flex items-center justify-center active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div class="leading-tight">
+          <div class="font-serif-luxury text-[19px] font-bold neon-text">Upgrade X</div>
+          <div class="text-[9px] uppercase tracking-[0.16em] text-slate-400">ProjectX Club</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950 border border-cyan-400/50">
+        <span class="text-xs">🪙</span>
+        <span id="balanceDisplay" class="text-[13px] font-extrabold text-white tabular-nums">250 000</span>
+      </div>
+    </header>
+
+    <main class="px-4 pt-4 flex-1 flex flex-col gap-3.5">
+
+      <!-- КОЛЕСО ШАНСА -->
+      <section class="neon-card rounded-3xl p-4 flex flex-col items-center gap-3">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 220 220" class="w-full h-full">
+            <circle cx="110" cy="110" r="96" fill="none" stroke="#1e293b" stroke-width="14" />
+            <circle id="chanceArc" cx="110" cy="110" r="96" fill="none" stroke="#00f5d4" stroke-width="14"
+              stroke-linecap="round" transform="rotate(-90 110 110)"
+              stroke-dasharray="603.19" stroke-dashoffset="301.59" />
+          </svg>
+          <div id="needleWrap" class="needle-wrap">
+            <div class="w-0 h-0 mx-auto -mt-1 border-l-[8px] border-r-[8px] border-t-[16px] border-l-transparent border-r-transparent border-t-pink-500 drop-shadow-[0_0_8px_rgba(255,46,147,0.9)]"></div>
+          </div>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            <span id="statusBadge" class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold">ШАНС</span>
+            <span id="chanceDisplay" class="text-3xl font-black neon-text tabular-nums">46.50%</span>
+            <span id="targetDisplay" class="text-[11px] text-cyan-200 font-semibold mt-0.5">x2.00</span>
+          </div>
+        </div>
+
+        <button id="spinBtn" type="button" class="neon-btn w-full py-3.5 rounded-2xl text-xs uppercase tracking-[0.16em] active:scale-[0.99] transition">
+          УЛУЧШИТЬ
+        </button>
+      </section>
+
+      <!-- УПРАВЛЕНИЕ СТАВКОЙ И МНОЖИТЕЛЕМ -->
+      <section class="neon-card rounded-2xl p-3.5 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex items-center justify-between bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Ставка</span>
+            <input id="betInput" type="number" min="500" step="100" value="1000" class="w-24 bg-transparent text-right text-[15px] font-extrabold text-white outline-none tabular-nums" />
+          </div>
+          <button id="halfBetBtn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-bold">½</button>
+          <button id="doubleBetBtn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-bold">x2</button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-mult="1.5" class="mult-btn py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">x1.5</button>
+          <button type="button" data-mult="2" class="mult-btn py-2 rounded-xl bg-cyan-950 border border-cyan-400 text-xs font-bold text-cyan-200">x2.0</button>
+          <button type="button" data-mult="3" class="mult-btn py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">x3.0</button>
+          <button type="button" data-mult="5" class="mult-btn py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">x5.0</button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-300 px-1">
+          <span>Возможный выигрыш:</span>
+          <strong id="winPreview" class="text-emerald-300 font-mono text-sm">2 000</strong>
+        </div>
+      </section>
+
+      <!-- ИСТОРИЯ -->
+      <section class="neon-card rounded-2xl p-3.5">
+        <div class="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-semibold mb-2">Последние раунды</div>
+        <div id="historyList" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 border border-cyan-400/60 text-xs font-semibold text-white shadow-2xl opacity-0 transition-opacity duration-200"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'durak_upgrade_neon_save_v1';
+    const HOUSE_EDGE_RTP = 93;
+    const CIRC = 2 * Math.PI * 96;
+
+    const state = {
+      balance: 250000,
+      bet: 1000,
+      multiplier: 2,
+      winStreak: 0,
+      history: [],
+      inventory: [],
+      isSpinning: false,
+      rotation: 0
+    };
+
+    const els = {
+      balanceDisplay: document.getElementById('balanceDisplay'),
+      chanceArc: document.getElementById('chanceArc'),
+      needleWrap: document.getElementById('needleWrap'),
+      statusBadge: document.getElementById('statusBadge'),
+      chanceDisplay: document.getElementById('chanceDisplay'),
+      targetDisplay: document.getElementById('targetDisplay'),
+      spinBtn: document.getElementById('spinBtn'),
+      betInput: document.getElementById('betInput'),
+      winPreview: document.getElementById('winPreview'),
+      historyList: document.getElementById('historyList'),
+      toast: document.getElementById('toast')
+    };
+
+    function formatNumber(n) {
+      return Math.floor(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 2200);
+    }
+
+    function loadProgress() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!data) return;
+        if (typeof data.balance === 'number') state.balance = Math.max(0, data.balance);
+        if (typeof data.bet === 'number') state.bet = Math.max(500, data.bet);
+        if (typeof data.multiplier === 'number') state.multiplier = Math.max(1.1, data.multiplier);
+        if (typeof data.winStreak === 'number') state.winStreak = data.winStreak;
+        if (Array.isArray(data.history)) state.history = data.history;
+        if (Array.isArray(data.inventory)) state.inventory = data.inventory;
+      } catch (_) {}
+    }
+
+    function saveProgress() {
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        existing.balance = state.balance;
+        existing.bet = state.bet;
+        existing.multiplier = state.multiplier;
+        existing.winStreak = state.winStreak;
+        existing.history = state.history.slice(0, 25);
+        existing.inventory = state.inventory;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      } catch (_) {}
+    }
+
+    function getChance() {
+      return Number(Math.min(75, Math.max(1, HOUSE_EDGE_RTP / state.multiplier)).toFixed(2));
+    }
+
+    function render() {
+      const chance = getChance();
+      els.balanceDisplay.textContent = formatNumber(state.balance);
+      els.betInput.value = String(state.bet);
+      els.chanceDisplay.textContent = `${chance.toFixed(2)}%`;
+      els.targetDisplay.textContent = `x${state.multiplier.toFixed(2)}`;
+      els.winPreview.textContent = formatNumber(Math.floor(state.bet * state.multiplier));
+      els.chanceArc.style.strokeDashoffset = String(CIRC * (1 - chance / 100));
+      els.spinBtn.disabled = state.isSpinning || state.bet > state.balance || state.bet < 500;
+
+      document.querySelectorAll('.mult-btn').forEach((btn) => {
+        const active = Number(btn.dataset.mult) === state.multiplier;
+        btn.className = `mult-btn py-2 rounded-xl border text-xs font-bold ${active ? 'bg-cyan-950 border-cyan-400 text-cyan-200' : 'bg-slate-900 border-slate-700 text-slate-300'}`;
+      });
+
+      els.historyList.innerHTML = state.history.slice(0, 12).map((h) => `
+        <span class="px-2 py-1 rounded-lg border ${h.won ? 'bg-emerald-950/70 border-emerald-400/50 text-emerald-300' : 'bg-rose-950/70 border-rose-400/50 text-rose-300'}">${h.label}</span>
+      `).join('');
+    }
+
+    els.betInput.addEventListener('input', () => {
+      state.bet = Math.max(500, parseInt(els.betInput.value, 10) || 500);
+      render();
+    });
+    document.getElementById('halfBetBtn').addEventListener('click', () => {
+      if (state.isSpinning) return;
+      state.bet = Math.max(500, Math.floor(state.bet / 2));
+      render();
+    });
+    document.getElementById('doubleBetBtn').addEventListener('click', () => {
+      if (state.isSpinning) return;
+      state.bet = Math.min(state.balance, state.bet * 2);
+      render();
+    });
+    document.querySelectorAll('.mult-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.isSpinning) return;
+        state.multiplier = Number(btn.dataset.mult);
+        render();
+      });
+    });
+
+    els.spinBtn.addEventListener('click', () => {
+      if (state.isSpinning || state.bet > state.balance || state.bet < 500) return;
+      const chance = getChance();
+      const betAtSpin = state.bet;
+      const isWin = Math.random() * 100 <= chance;
+      const ticketDeg = isWin
+        ? Math.random() * (chance * 3.6)
+        : (chance * 3.6) + Math.random() * (360 - chance * 3.6);
+
+      state.isSpinning = true;
+      state.balance -= betAtSpin;
+      els.statusBadge.textContent = 'КРУТИМ...';
+      render();
+
+      state.rotation += 360 * 5 + (ticketDeg - (state.rotation % 360));
+      els.needleWrap.style.transform = `rotate(${state.rotation}deg)`;
+
+      setTimeout(() => {
+        state.isSpinning = false;
+        if (isWin) {
+          const winAmount = Math.floor(betAtSpin * state.multiplier);
+          state.balance += winAmount;
+          state.winStreak += 1;
+          state.history.unshift({ won: true, label: `x${state.multiplier.toFixed(2)}`, ts: Date.now(), game: 'upgrade' });
+          els.statusBadge.textContent = 'ПОБЕДА!';
+          showToast(`+${formatNumber(winAmount)} кредитов!`);
+        } else {
+          state.winStreak = 0;
+          state.history.unshift({ won: false, label: 'МИМО', ts: Date.now(), game: 'upgrade' });
+          els.statusBadge.textContent = 'МИМО';
+          showToast('Не повезло в этот раз');
+        }
+        saveProgress();
+        render();
+      }, 3300);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      saveProgress();
+      window.location.href = 'Исправление_кнопок_мини-игр_в_лобби.html';
+    });
+
+    loadProgress();
+    render();
+  </script>
+</body>
+</html>
